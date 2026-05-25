@@ -10,19 +10,19 @@ Built with **FastAPI + SQLite + Groq (LLaMA 3.3)** and server-side rendered HTML
 
 ### Login Page
 <!-- Add screenshot here -->
-![LoginPage](assets\login.png)
+![LoginPage](assets/login.png)
 
 ### Register Page
 <!-- Add screenshot here -->
-![RegisterPage](assets\register.png)
+![RegisterPage](assets/register.png)
 
 ### Dashboard
 <!-- Add screenshot here -->
-![Dashboard](assets\dash.png)
+![Dashboard](assets/dash.png)
 
 ### AI Analysis Result
 <!-- Add screenshot here -->
-![AIResult](assets\result.png)
+![AIResult](assets/result.png)
 
 ---
 
