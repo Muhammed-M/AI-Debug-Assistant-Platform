@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard — AI Debug Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-dot"></div>
+      <div class="topbar-title">AI <span>Debug</span> Assistant</div>
+    </header>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="profile-card">
+        <p class="profile-tag">Active Session</p>
+        <div class="profile-avatar">{{ user.username[0] | upper }}</div>
+        <div class="profile-name">{{ user.username }}</div>
+        <div class="profile-email">{{ user.email }}</div>
+        <a href="/logout" class="logout-btn">Logout</a>
+      </div>
+
+      <div>
+        <p class="sidebar-label">Session Stats</p>
+        <div class="stat-row">
+          <span class="stat-label">Total</span>
+          <span class="stat-value">{{ sessions | length }}</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Successful</span>
+          <span class="stat-value green">{{ sessions | selectattr('ai_status', 'eq', 'SUCCESS') | list | length }}</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Failed</span>
+          <span class="stat-value red">{{ sessions | selectattr('ai_status', 'eq', 'FAILED') | list | length }}</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- Submit Form -->
+      <div>
+        <p class="section-label">Submit New Issue</p>
+        <div class="form-card">
+          <form method="POST" action="/submit">
+            <div class="field">
+              <label>Programming Language</label>
+              <input type="text" name="language" placeholder="e.g. Python, JavaScript, Java" required />
+            </div>
+            <div class="field">
+              <label>Issue Description</label>
+              <textarea name="issue_description" placeholder="Describe your bug or problem in detail..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Analyze with AI</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sessions -->
+      <div>
+        <p class="section-label">Debug Session Log</p>
+
+        {% if sessions %}
+        <div class="sessions-grid">
+          {% for session in sessions | reverse %}
+          <div class="session-card {{ session.ai_status | lower }}">
+            <div class="session-header">
+              <span class="lang-badge">{{ session.language }}</span>
+              <span class="status-badge {{ session.ai_status | lower }}">{{ session.ai_status }}</span>
+            </div>
+
+            <div class="session-issue">{{ session.issue_description }}</div>
+
+            {% if session.ai_status == "SUCCESS" %}
+            <div class="ai-results">
+              <div class="ai-result-item">
+                <div class="ai-result-label">Category</div>
+                <div class="ai-result-value highlight">{{ session.ai_category }}</div>
+              </div>
+              <div class="ai-result-item">
+                <div class="ai-result-label">Difficulty</div>
+                <div class="ai-result-value">{{ session.ai_difficulty }}</div>
+              </div>
+              <div class="ai-result-item">
+                <div class="ai-result-label">Recommendation</div>
+                <div class="ai-result-value">{{ session.ai_recommendation }}</div>
+              </div>
+            </div>
+            {% elif session.ai_status == "FAILED" %}
+            <div class="error-box">{{ session.error_message }}</div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+
+        {% else %}
+        <div class="empty-state">
+          <div class="icon">🛠️</div>
+          <p>No debug sessions yet.<br>Submit your first issue above to get started.</p>
+        </div>
+        {% endif %}
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>

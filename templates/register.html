@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register — AI Debug Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="auth-body">
+  <div class="card green">
+    <p class="card-tag">AI Debug Assistant</p>
+    <h1>Create <span>Account</span></h1>
+    <p class="subtitle">Start debugging smarter with AI</p>
+
+    <form method="POST" action="/register">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Choose a username" required autofocus />
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="your@email.com" required />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Choose a password" required />
+      </div>
+      <button type="submit" class="btn btn-green">Create Account</button>
+    </form>
+
+    <div class="card-footer">
+      Already have an account? <a href="/login">Login here</a>
+    </div>
+  </div>
+</body>
+</html>
